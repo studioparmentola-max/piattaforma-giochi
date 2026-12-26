@@ -6,131 +6,40 @@
   <meta name="theme-color" content="#17251f">
   <title>Piattaforma Giochi</title>
   <style>
-    :root {
-      color-scheme: light;
-      --bg: #f3f6f4;
-      --card: #ffffff;
-      --ink: #17251f;
-      --muted: #64736b;
-      --line: #dce5df;
-      --green: #23734d;
-      --green-soft: #e8f4ec;
-      --red: #a52e2e;
-      --red-soft: #fff0ef;
-      --amber: #8a5a00;
-      --amber-soft: #fff6df;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      padding: 32px 16px;
-      background: var(--bg);
-      color: var(--ink);
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    }
-    main { width: min(760px, 100%); margin: 0 auto; }
-    header { margin: 8px 0 24px; }
-    .eyebrow {
-      margin: 0 0 8px;
-      color: var(--green);
-      font-size: .78rem;
-      font-weight: 800;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-    }
-    h1 { margin: 0; font-size: clamp(2rem, 6vw, 3rem); line-height: 1.05; }
-    .intro { color: var(--muted); line-height: 1.6; margin: 12px 0 0; }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 22px;
-      margin: 16px 0;
-      box-shadow: 0 8px 24px rgba(23, 37, 31, .045);
-    }
-    h2 { font-size: 1.05rem; margin: 0 0 16px; }
-    .status-list { display: grid; gap: 12px; }
-    .status {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      padding: 13px 14px;
-      border-radius: 12px;
-      background: #f7f9f8;
-      border: 1px solid var(--line);
-    }
-    .dot {
-      flex: 0 0 10px;
-      width: 10px; height: 10px;
-      border-radius: 50%;
-      margin-top: 5px;
-      background: #aab5ae;
-    }
-    .status.ok { background: var(--green-soft); border-color: #cfe6d6; }
-    .status.ok .dot { background: var(--green); }
-    .status.error { background: var(--red-soft); border-color: #f1cecb; }
-    .status.error .dot { background: var(--red); }
-    .status.warn { background: var(--amber-soft); border-color: #f0dfb2; }
-    .status.warn .dot { background: #c18716; }
-    .status strong { display: block; margin-bottom: 3px; }
-    .status span { display: block; color: var(--muted); font-size: .92rem; line-height: 1.45; overflow-wrap: anywhere; }
-    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
-    button {
-      appearance: none; border: 0; border-radius: 10px;
-      padding: 11px 16px; font: inherit; font-weight: 700;
-      background: var(--green); color: white; cursor: pointer;
-    }
-    button.secondary { background: #e9efeb; color: var(--ink); }
-    button:disabled { opacity: .55; cursor: wait; }
-    .small { color: var(--muted); font-size: .88rem; line-height: 1.55; }
-    code { background: #eef2ef; padding: 2px 5px; border-radius: 5px; }
-    #log {
-      min-height: 48px; max-height: 230px; overflow: auto;
-      white-space: pre-wrap; overflow-wrap: anywhere;
-      background: #17251f; color: #e7f2eb; border-radius: 12px;
-      padding: 14px; font: 12px/1.55 ui-monospace, SFMono-Regular, Consolas, monospace;
-    }
-    footer { color: var(--muted); font-size: .82rem; text-align: center; padding: 12px 0 24px; }
+    :root{color-scheme:light;--bg:#f3f6f4;--card:#fff;--ink:#17251f;--muted:#64736b;--line:#dce5df;--green:#23734d;--green-soft:#e8f4ec;--red:#a52e2e;--red-soft:#fff0ef;--amber-soft:#fff6df}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;padding:32px 16px;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    main{width:min(760px,100%);margin:0 auto}header{margin:8px 0 24px}.eyebrow{margin:0 0 8px;color:var(--green);font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+    h1{margin:0;font-size:clamp(2rem,6vw,3rem);line-height:1.05}.intro{color:var(--muted);line-height:1.6;margin:12px 0 0}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin:16px 0;box-shadow:0 8px 24px rgba(23,37,31,.045)}
+    h2{font-size:1.05rem;margin:0 0 16px}.status-list{display:grid;gap:12px}.status{display:flex;align-items:flex-start;gap:12px;padding:13px 14px;border-radius:12px;background:#f7f9f8;border:1px solid var(--line)}
+    .dot{flex:0 0 10px;width:10px;height:10px;border-radius:50%;margin-top:5px;background:#aab5ae}.status.ok{background:var(--green-soft);border-color:#cfe6d6}.status.ok .dot{background:var(--green)}
+    .status.error{background:var(--red-soft);border-color:#f1cecb}.status.error .dot{background:var(--red)}.status.warn{background:var(--amber-soft);border-color:#f0dfb2}.status.warn .dot{background:#c18716}
+    .status strong{display:block;margin-bottom:3px}.status span{display:block;color:var(--muted);font-size:.92rem;line-height:1.45;overflow-wrap:anywhere}
+    .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}button{appearance:none;border:0;border-radius:10px;padding:11px 16px;font:inherit;font-weight:700;background:var(--green);color:white;cursor:pointer}
+    button.secondary{background:#e9efeb;color:var(--ink)}button:disabled{opacity:.55;cursor:wait}.small{color:var(--muted);font-size:.88rem;line-height:1.55}
+    #log{min-height:48px;max-height:230px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;background:#17251f;color:#e7f2eb;border-radius:12px;padding:14px;font:12px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace}
+    footer{color:var(--muted);font-size:.82rem;text-align:center;padding:12px 0 24px}
   </style>
 </head>
 <body>
 <main>
-  <header>
-    <p class="eyebrow">Ambiente di verifica</p>
-    <h1>Piattaforma Giochi</h1>
-    <p class="intro">Questa è una versione pulita di partenza. Prima di ricostruire lobby, giochi, punteggi e premi, verifica il collegamento con Firebase.</p>
-  </header>
-
-  <section class="card">
-    <h2>Stato dei collegamenti</h2>
-    <div class="status-list">
-      <div class="status" id="sdk-status"><i class="dot"></i><div><strong>Firebase SDK</strong><span>Inizializzazione in corso…</span></div></div>
-      <div class="status" id="auth-status"><i class="dot"></i><div><strong>Autenticazione anonima</strong><span>In attesa…</span></div></div>
-      <div class="status" id="db-status"><i class="dot"></i><div><strong>Realtime Database</strong><span>Verifica della connessione in corso…</span></div></div>
-    </div>
-    <div class="actions">
-      <button id="retry-button" type="button">Riprova collegamento</button>
-      <button id="clear-button" class="secondary" type="button">Pulisci log</button>
-    </div>
-  </section>
-
-  <section class="card">
-    <h2>Dettagli tecnici</h2>
-    <p class="small">Questa pagina non modifica i dati e non scrive nulla nel database. Controlla soltanto l'autenticazione e lo stato della connessione. Le regole del database possono continuare a essere in modalità Locked.</p>
-    <div id="log" aria-live="polite">Avvio della verifica…</div>
-  </section>
-
-  <footer>Versione iniziale di test · Piattaforma Giochi</footer>
+  <header><p class="eyebrow">Ambiente di verifica</p><h1>Piattaforma Giochi</h1>
+    <p class="intro">Versione di test con la nuova chiave API. Verifica il collegamento con Firebase prima di ricostruire le funzioni di gioco.</p></header>
+  <section class="card"><h2>Stato dei collegamenti</h2><div class="status-list">
+    <div class="status" id="sdk-status"><i class="dot"></i><div><strong>Firebase SDK</strong><span>Inizializzazione in corso…</span></div></div>
+    <div class="status" id="auth-status"><i class="dot"></i><div><strong>Autenticazione anonima</strong><span>In attesa…</span></div></div>
+    <div class="status" id="db-status"><i class="dot"></i><div><strong>Realtime Database</strong><span>Verifica della connessione in corso…</span></div></div>
+  </div><div class="actions"><button id="retry-button" type="button">Riprova collegamento</button><button id="clear-button" class="secondary" type="button">Pulisci log</button></div></section>
+  <section class="card"><h2>Dettagli tecnici</h2><p class="small">Questa pagina non modifica i dati e non scrive nulla nel database. Controlla soltanto l'autenticazione e lo stato della connessione.</p><div id="log" aria-live="polite">Avvio della verifica…</div></section>
+  <footer>Versione di test · Piattaforma Giochi</footer>
 </main>
-
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
   import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
   import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js";
 
   const firebaseConfig = {
-    apiKey: "AIzaSyCIL_kE6BZBoWA9U9F0UViyj5YMFwcQlJyM",
+    apiKey: "AIzaSyAmkDQiGCfzjfZ1xhTwFXSlGl4AwQYgtqQ",
     authDomain: "piattaforma-giochi.firebaseapp.com",
     databaseURL: "https://piattaforma-giochi-default-rtdb.europe-west1.firebasedatabase.app",
     projectId: "piattaforma-giochi",
@@ -139,116 +48,31 @@
     appId: "1:254224155968:web:d9fd4062b2632d9934e6a5"
   };
 
-  const logBox = document.getElementById("log");
-  const retryButton = document.getElementById("retry-button");
-  let app, auth, db;
-  let stopConnectionListener = null;
+  const logBox=document.getElementById("log"),retryButton=document.getElementById("retry-button");
+  let auth,db,stopConnectionListener=null;
+  function log(message){logBox.textContent+=`\n[${new Date().toLocaleTimeString("it-IT")}] ${message}`;logBox.scrollTop=logBox.scrollHeight;}
+  function setStatus(id,state,title,detail){const el=document.getElementById(id);el.className=`status ${state||""}`;el.querySelector("strong").textContent=title;el.querySelector("span").textContent=detail;}
+  function readableError(error){return `${error?.code||"errore"}: ${error?.message||String(error)}`;}
 
-  function log(message) {
-    const time = new Date().toLocaleTimeString("it-IT");
-    logBox.textContent += `\n[${time}] ${message}`;
-    logBox.scrollTop = logBox.scrollHeight;
+  async function authenticate(){
+    retryButton.disabled=true;log("Tentativo di autenticazione anonima…");
+    try{const credential=await signInAnonymously(auth);setStatus("auth-status","ok","Autenticazione anonima",`Accesso riuscito. UID: ${credential.user.uid}`);log(`Autenticazione anonima riuscita. UID: ${credential.user.uid}`);}
+    catch(error){setStatus("auth-status","error","Autenticazione anonima",readableError(error));log(`Errore autenticazione: ${readableError(error)}`);}
+    retryButton.disabled=false;
   }
 
-  function setStatus(id, state, title, detail) {
-    const el = document.getElementById(id);
-    el.className = `status ${state || ""}`;
-    el.querySelector("strong").textContent = title;
-    el.querySelector("span").textContent = detail;
-  }
-
-  function readableError(error) {
-    return `${error?.code || "errore"}: ${error?.message || String(error)}`;
-  }
-
-  async function connect() {
-    retryButton.disabled = true;
-    setStatus("sdk-status", "", "Firebase SDK", "Inizializzazione in corso…");
-    setStatus("auth-status", "", "Autenticazione anonima", "In attesa…");
-    setStatus("db-status", "", "Realtime Database", "Verifica della connessione in corso…");
-    logBox.textContent = "Avvio della verifica…";
-
-    try {
-      app = initializeApp(firebaseConfig);
-      auth = getAuth(app);
-      db = getDatabase(app);
-      setStatus("sdk-status", "ok", "Firebase SDK", "Inizializzato correttamente.");
-      log("SDK inizializzato.");
-    } catch (error) {
-      setStatus("sdk-status", "error", "Firebase SDK", readableError(error));
-      log(`Errore SDK: ${readableError(error)}`);
-      retryButton.disabled = false;
-      return;
-    }
-
-    try {
-      const credential = await signInAnonymously(auth);
-      setStatus("auth-status", "ok", "Autenticazione anonima", `Accesso riuscito. UID: ${credential.user.uid}`);
-      log(`Autenticazione anonima riuscita. UID: ${credential.user.uid}`);
-    } catch (error) {
-      setStatus("auth-status", "error", "Autenticazione anonima", readableError(error));
-      log(`Errore autenticazione: ${readableError(error)}`);
-    }
-
-    if (stopConnectionListener) {
-      stopConnectionListener();
-      stopConnectionListener = null;
-    }
-
-    try {
-      const connectedRef = ref(db, ".info/connected");
-      stopConnectionListener = onValue(connectedRef, (snapshot) => {
-        const connected = snapshot.val() === true;
-        if (connected) {
-          setStatus("db-status", "ok", "Realtime Database", "Connessione al servizio attiva.");
-          log("Realtime Database: connessione attiva.");
-        } else {
-          setStatus("db-status", "warn", "Realtime Database", "Servizio raggiungibile, ma al momento non connesso.");
-          log("Realtime Database: connessione non attiva.");
-        }
-        retryButton.disabled = false;
-      }, (error) => {
-        setStatus("db-status", "error", "Realtime Database", readableError(error));
-        log(`Errore Database: ${readableError(error)}`);
-        retryButton.disabled = false;
-      });
-    } catch (error) {
-      setStatus("db-status", "error", "Realtime Database", readableError(error));
-      log(`Errore Database: ${readableError(error)}`);
-      retryButton.disabled = false;
-    }
-  }
-
-
-
-  retryButton.addEventListener("click", () => {
-    if (app) {
-      // La pagina usa un'unica app Firebase: al retry riutilizziamo gli oggetti già inizializzati.
-      retryExisting();
-    } else {
-      connect();
-    }
-  });
-
-  async function retryExisting() {
-    retryButton.disabled = true;
-    log("Nuovo tentativo di autenticazione…");
-    try {
-      const credential = await signInAnonymously(auth);
-      setStatus("auth-status", "ok", "Autenticazione anonima", `Accesso riuscito. UID: ${credential.user.uid}`);
-      log(`Autenticazione riuscita. UID: ${credential.user.uid}`);
-    } catch (error) {
-      setStatus("auth-status", "error", "Autenticazione anonima", readableError(error));
-      log(`Errore autenticazione: ${readableError(error)}`);
-    }
-    retryButton.disabled = false;
-  }
-
-  document.getElementById("clear-button").addEventListener("click", () => {
-    logBox.textContent = "Log pulito.";
-  });
-
-  connect();
+  try{
+    const app=initializeApp(firebaseConfig);auth=getAuth(app);db=getDatabase(app);
+    setStatus("sdk-status","ok","Firebase SDK","Inizializzato correttamente.");log("SDK inizializzato.");
+    await authenticate();
+    const connectedRef=ref(db,".info/connected");
+    stopConnectionListener=onValue(connectedRef,snapshot=>{
+      if(snapshot.val()===true){setStatus("db-status","ok","Realtime Database","Connessione al servizio attiva.");log("Realtime Database: connessione attiva.");}
+      else{setStatus("db-status","warn","Realtime Database","Connessione non attiva in questo momento.");log("Realtime Database: connessione non attiva.");}
+    },error=>{setStatus("db-status","error","Realtime Database",readableError(error));log(`Errore Database: ${readableError(error)}`);});
+  }catch(error){setStatus("sdk-status","error","Firebase SDK",readableError(error));log(`Errore SDK: ${readableError(error)}`);}
+  retryButton.addEventListener("click",authenticate);
+  document.getElementById("clear-button").addEventListener("click",()=>{logBox.textContent="Log pulito.";});
 </script>
 </body>
 </html>
